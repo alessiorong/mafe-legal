@@ -138,7 +138,7 @@
     <div class="container">
         <h1>Informativa sulla Privacy</h1>
         <div class="last-updated">
-            Ultima modifica: 25 ottobre 2026 — Versione 2.5
+            Ultima modifica: 29 novembre 2026 — Versione 2.7
         </div>
 
         <div class="highlight">
@@ -191,6 +191,8 @@
         <h3>2.3 Dati delle Spese Condivise</h3>
         <p>Se utilizzi la funzione "Gruppi di Spesa", puoi inserire nome, email e numero di telefono di altre persone (partecipanti). Per questi dati di terzi, l'utente agisce come <strong>responsabile autonomo del trattamento</strong> ed è tenuto a informare i partecipanti prima dell'inserimento e a ottenerne il consenso, ove necessario ai sensi del GDPR.</p>
         <p>Questi dati vengono usati <strong>esclusivamente per il calcolo dei bilanci di gruppo</strong>, <strong>non vengono mai trasmessi a servizi AI</strong> e non vengono condivisi con terzi. I dati dei partecipanti vengono eliminati automaticamente quando l'utente elimina il gruppo di spesa o cancella il proprio account. I partecipanti possono richiedere la cancellazione dei propri dati contattando direttamente l'utente che li ha inseriti oppure scrivendo a <a href="mailto:support@mafebalance.com">support@mafebalance.com</a>.</p>
+        <p><strong>Notifiche eventi di gruppo:</strong> quando si verifica un evento nel gruppo (es. una spesa viene aggiunta, un pagamento viene registrato, un membro si unisce), il <strong>nome del partecipante che ha compiuto l'azione</strong>, l'<strong>importo eventuale</strong> e il <strong>nome del gruppo</strong> vengono trasmessi tramite Firebase Cloud Messaging (FCM) e Apple APNs agli altri membri del gruppo, esclusivamente per la consegna della notifica push relativa all'evento. Questi dati non vengono archiviati separatamente rispetto ai dati del gruppo già presenti nel database.</p>
+        <p><strong>Token di invito:</strong> quando un utente clicca su un link di invito a un gruppo Casa senza essere ancora autenticato, il token di invito viene salvato temporaneamente sul dispositivo (SharedPreferences locale) per un massimo di <strong>6 ore</strong>, esclusivamente per completare l'adesione al gruppo dopo il login. Il token viene eliminato automaticamente dopo l'uso o alla scadenza.</p>
 
         <h3>2.4 Immagini di Scontrini e Screenshot</h3>
         <p>Se utilizzi la funzione di scansione scontrini, l'immagine viene trasmessa a servizi di intelligenza artificiale di terze parti (vedi §5) per l'estrazione dei dati. La trasmissione avviene esclusivamente tramite connessione cifrata (<strong>HTTPS/TLS</strong>). <strong>L'immagine grezza non viene archiviata permanentemente nei nostri server dopo l'elaborazione.</strong> I dati estratti dallo scontrino (nome del merchant e importo totale) vengono invece conservati nel nostro database associati al tuo account, nella tabella della cronologia scansioni, fino alla cancellazione dell'account.</p>
@@ -217,7 +219,7 @@
         <ul>
             <li><strong>Camera:</strong> utilizzata solo per la scansione degli scontrini. L'accesso viene richiesto al momento dell'utilizzo e può essere revocato in qualsiasi momento da <em>Impostazioni iOS → Mafe Balance → Camera</em>.</li>
             <li><strong>Libreria Foto:</strong> utilizzata solo per selezionare un'immagine di scontrino già salvata nel dispositivo. L'accesso può essere revocato da <em>Impostazioni iOS → Mafe Balance → Foto</em>.</li>
-            <li><strong>Notifiche:</strong> utilizzate per inviare il promemoria giornaliero all'orario scelto, gli avvisi di budget (80%, 100% e superamento del limite, rinnovo mensile), le notifiche dei movimenti ricorrenti registrati e del risparmio automatico sugli obiettivi, tramite Firebase Cloud Messaging (FCM) e Apple APNs. Il consenso viene richiesto al primo avvio e può essere revocato da <em>Impostazioni iOS → Notifiche → Mafe Balance</em>; puoi inoltre scegliere quali notifiche ricevere da <em>Impostazioni → Notifiche</em> nell'app.</li>
+            <li><strong>Notifiche:</strong> utilizzate per inviare il promemoria giornaliero all'orario scelto, gli avvisi di budget (80%, 100% e superamento del limite, rinnovo mensile), le notifiche dei movimenti ricorrenti registrati e del risparmio automatico sugli obiettivi, e le notifiche degli eventi del gruppo Casa (nuova spesa aggiunta, membro entrato nel gruppo, pagamento quota registrato, saldo completamente pareggiato, primo membro entrato), tramite Firebase Cloud Messaging (FCM) e Apple APNs. Il consenso viene richiesto al primo avvio e può essere revocato da <em>Impostazioni iOS → Notifiche → Mafe Balance</em>; puoi inoltre scegliere quali notifiche ricevere da <em>Impostazioni → Notifiche</em> nell'app.</li>
             <li><strong>Tracciamento (App Tracking Transparency — ATT):</strong> richiesto da AdMob per la pubblicità personalizzata, <strong>solo per gli utenti del piano gratuito</strong>. Puoi revocare il consenso in qualsiasi momento da <em>Impostazioni iOS → Privacy e sicurezza → Tracciamento</em> oppure da <em>Impostazioni iOS → Mafe Balance → Tracciamento</em>. Senza consenso ATT, AdMob mostra comunque pubblicità contestuale non personalizzata.</li>
         </ul>
 
@@ -262,9 +264,14 @@
                     <td>Esecuzione del contratto (art. 6.1.b)</td>
                 </tr>
                 <tr>
-                    <td>Notifiche push (promemoria giornaliero, avvisi di budget, movimenti ricorrenti, risparmio automatico) tramite FCM e APNs</td>
+                    <td>Notifiche push personali (promemoria giornaliero, avvisi di budget, movimenti ricorrenti, risparmio automatico) tramite FCM e APNs</td>
                     <td>Token dispositivo, preferenze di notifica, contenuto della notifica (es. nome, limite e spesa del budget)</td>
                     <td>Consenso esplicito dell'utente (art. 6.1.a) — richiesto da iOS al primo avvio; revocabile da <em>Impostazioni iOS → Notifiche → Mafe Balance</em>; i singoli tipi di notifica si disattivano da <em>Impostazioni → Notifiche</em> nell'app</td>
+                </tr>
+                <tr>
+                    <td>Notifiche push eventi gruppo Casa (nuova spesa, membro entrato, pagamento quota, saldo pareggiato) tramite FCM e APNs</td>
+                    <td>Token dispositivo degli altri membri del gruppo, nome partecipante che ha compiuto l'azione, nome del gruppo, importo eventuale</td>
+                    <td>Esecuzione del contratto (art. 6.1.b) — funzione attivata su esplicita adesione al gruppo; le notifiche di gruppo sono disattivabili da <em>Impostazioni → Notifiche</em> nell'app (voce "Notifiche Casa")</td>
                 </tr>
                 <tr>
                     <td>Pubblicità in-app (AdMob — solo piano gratuito)</td>
@@ -515,7 +522,7 @@
 
         <div class="footer">
             <p><strong>© 2025-2026 Mafe Balance — Alessio Rongione. Tutti i diritti riservati.</strong></p>
-            <p>Versione 2.4 — Ultima modifica: 17 ottobre 2026</p>
+            <p>Versione 2.7 — Ultima modifica: 29 novembre 2026</p>
         </div>
     </div>
 </body>
